@@ -1,319 +1,133 @@
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سیستەمی بلیت بڕین - پێشوازی</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&display=swap');
-        * { box-sizing: border-box; font-family: 'Noto Kufi Arabic', sans-serif; margin: 0; padding: 0; }
-        body {
-            background: radial-gradient(circle at top right, #0a192f, #020617);
-            color: #f8fafc;
-            min-height: 100vh;
-            padding: 20px;
-        }
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(15, 23, 42, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            padding: 15px 25px;
-            border-radius: 16px;
-            margin-bottom: 25px;
-        }
-        .header h1 { font-size: 1.4rem; color: #38bdf8; }
-        .badge { background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; }
-        .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 25px; max-width: 1200px; margin: auto; }
-        @media (max-width: 850px) { .grid { grid-template-columns: 1fr; } }
-        .card {
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-        }
-        .card h2 { font-size: 1.15rem; margin-bottom: 20px; color: #e2e8f0; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
-        .form-group { margin-bottom: 16px; position: relative; }
-        label { display: block; margin-bottom: 6px; font-size: 0.9rem; color: #94a3b8; }
-        input {
-            width: 100%;
-            padding: 12px 15px;
-            background: rgba(2, 6, 23, 0.7);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            border-radius: 12px;
-            color: #fff;
-            font-size: 1rem;
-            outline: none;
-            transition: 0.3s;
-        }
-        input:focus { border-color: #38bdf8; box-shadow: 0 0 12px rgba(56, 189, 248, 0.25); }
-        input[readonly] { background: rgba(30, 41, 59, 0.5); color: #38bdf8; font-weight: bold; }
-        .suggestions {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            background: #0f172a;
-            border: 1px solid #38bdf8;
-            border-radius: 12px;
-            max-height: 200px;
-            overflow-y: auto;
-            z-index: 100;
-            display: none;
-            margin-top: 5px;
-        }
-        .suggestion-item {
-            padding: 12px 15px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-        .suggestion-item:hover { background: rgba(56, 189, 248, 0.2); }
-        .btn {
-            width: 100%;
-            padding: 13px;
-            border: none;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        .btn-primary { background: linear-gradient(135deg, #0284c7, #38bdf8); color: #020617; }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(56, 189, 248, 0.4); }
-        .btn-secondary { background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid #10b981; }
-        .btn-secondary:hover { background: #10b981; color: #020617; }
-        .ticket-preview {
-            margin-top: 20px;
-            padding: 20px;
-            background: rgba(56, 189, 248, 0.08);
-            border: 1px dashed #38bdf8;
-            border-radius: 16px;
-            text-align: center;
-            display: none;
-        }
-        .ticket-num { font-size: 2.8rem; font-weight: 700; color: #38bdf8; margin: 5px 0; }
-        .doc-list { margin-top: 15px; display: flex; flex-direction: column; gap: 10px; max-height: 260px; overflow-y: auto; }
-        .doc-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(2, 6, 23, 0.6);
-            padding: 10px 15px;
-            border-radius: 10px;
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-        .del-btn { background: rgba(239, 68, 68, 0.2); color: #ef4444; border: none; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
-        .footer { text-align: center; margin-top: 30px; color: #64748b; font-size: 0.85rem; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سیستەمی بلیت بڕ</title>
+<style>
+  :root { --bg: #0b0f19; --card: #151c2c; --accent: #10b981; --text: #f8fafc; --muted: #94a3b8; --border: rgba(255,255,255,0.08); }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .app-icon {
+    background: var(--card); border: 1px solid var(--border); width: 220px; height: 220px; border-radius: 32px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px;
+    cursor: pointer; transition: 0.3s; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+  .app-icon:hover { transform: translateY(-10px) scale(1.05); border-color: var(--accent); box-shadow: 0 15px 35px rgba(16,185,129,0.25); }
+  .app-icon .emoji { font-size: 4rem; }
+  .modal {
+    position: fixed; inset: 0; background: rgba(5,8,15,0.92); backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    opacity: 0; pointer-events: none; transition: 0.3s; z-index: 100;
+  }
+  .modal.active { opacity: 1; pointer-events: auto; }
+  .modal-content { background: var(--card); border: 1px solid var(--border); border-radius: 24px; width: 100%; max-width: 500px; padding: 30px; }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .esc-hint { background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; color: var(--muted); cursor: pointer; }
+  input, button { width: 100%; padding: 14px; margin-bottom: 14px; border-radius: 12px; border: 1px solid var(--border); background: #0f172a; color: white; font-size: 1rem; }
+  button { background: var(--accent); border: none; font-weight: bold; cursor: pointer; }
+  .suggestions { background: #1e293b; border-radius: 10px; margin-top: -10px; margin-bottom: 14px; max-height: 150px; overflow-y: auto; }
+  .sug-item { padding: 10px 14px; cursor: pointer; border-bottom: 1px solid var(--border); }
+  .sug-item:hover { background: var(--accent); color: #000; }
+  .toast { position: fixed; bottom: 25px; background: #10b981; color: white; padding: 12px 24px; border-radius: 12px; font-weight: bold; display: none; z-index: 200; }
+</style>
 </head>
 <body>
 
-<div class="header">
-    <h1>🏥 سیستەمی بلیت بڕین و پێشوازی</h1>
-    <span class="badge" id="statusBadge">پەیوەستە بە داتابەیس</span>
-</div>
+  <h1>سیستەمی بلیت بڕ</h1>
+  <p style="color:var(--muted); margin-bottom:35px;">کلیک بکە بۆ بڕینی بلیت — ESC بۆ گەڕانەوە</p>
 
-<div class="grid">
-    <!-- بەشی بلیت بڕین -->
-    <div class="card">
-        <h2>🎫 بڕینی بلیتی نوێ بۆ نەخۆش</h2>
-        <div class="form-group">
-            <label>ناوی نەخۆش</label>
-            <input type="text" id="patientName" placeholder="ناوی سیانی نەخۆش بنووسە...">
-        </div>
+  <div class="app-icon" onclick="openModal('ticketModal')">
+    <div class="emoji">🎫</div>
+    <span style="font-size:1.3rem; font-weight:bold;">بڕینی بلیت</span>
+  </div>
 
-        <div class="form-group">
-            <label>گەڕان بەدوای ناوی دکتۆر</label>
-            <input type="text" id="doctorSearch" placeholder="ناوی دکتۆر بنووسە یان هەڵبژێرە..." autocomplete="off">
-            <div class="suggestions" id="suggestionsBox"></div>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-            <div class="form-group">
-                <label>ژمارەی ژووری دکتۆر</label>
-                <input type="text" id="roomNumber" readonly placeholder="ئۆتۆماتیکی">
-            </div>
-            <div class="form-group">
-                <label>ژمارەی سڕەی نەخۆش</label>
-                <input type="text" id="nextTicketNum" readonly placeholder="ئۆتۆماتیکی">
-            </div>
-        </div>
-
-        <button class="btn btn-primary" onclick="issueTicket()">ناردن بۆ سیستەمی دکتۆر 🚀</button>
-
-        <div class="ticket-preview" id="ticketPreview">
-            <div style="color: #94a3b8; font-size: 0.9rem;">بلیت بە سەرکەوتوویی بڕدرا</div>
-            <div class="ticket-num" id="issuedNum">#0</div>
-            <div id="issuedDetails" style="font-size: 0.95rem; color: #e2e8f0;"></div>
-        </div>
+  <div id="ticketModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>🎫 بڕینی بلیت بۆ نەخۆش</h2>
+        <span class="esc-hint" onclick="closeModals()">گەڕانەوە (ESC)</span>
+      </div>
+      <input type="text" id="pName" placeholder="ناوی کەسەکە (نەخۆش)">
+      <input type="tel" id="pPhone" placeholder="ژمارەی مۆبایل">
+      <input type="text" id="docSearch" placeholder="گەڕان بەدوای ناوی دکتۆر..." oninput="filterDocs()">
+      <div id="docSug" class="suggestions"></div>
+      <input type="number" id="pPrice" placeholder="بڕی پارەی وەرگیراو">
+      <button onclick="issueTicket()">ناردن بۆ سیستەمی دکتۆر</button>
     </div>
+  </div>
 
-    <!-- بەشی زیادکردنی دکتۆر -->
-    <div class="card">
-        <h2>👨‍⚕️ بەڕێوەبردنی دکتۆر و ژوورەکان</h2>
-        <div class="form-group">
-            <label>ناوی دکتۆر</label>
-            <input type="text" id="newDocName" placeholder="نموونە: د. ئارام ئەحمەد">
-        </div>
-        <div class="form-group">
-            <label>ژمارەی ژوور</label>
-            <input type="text" id="newDocRoom" placeholder="نموونە: 101 یان ژووری 1">
-        </div>
-        <button class="btn btn-secondary" onclick="addDoctor()">+ زیادکردنی دکتۆر</button>
+  <div id="toast" class="toast"></div>
 
-        <div class="doc-list" id="doctorsList"></div>
-    </div>
-</div>
+<script>
+  const DB_URL = "https://naxoshxana-73074-default-rtdb.firebaseio.com";
+  let doctors = [];
+  let selectedDoc = null;
 
-<div class="footer">farzad developer</div>
+  async function openModal(id) {
+    document.getElementById(id).classList.add('active');
+    const res = await fetch(`${DB_URL}/doctors.json`);
+    const data = await res.json();
+    doctors = data ? Object.entries(data).map(([id, v]) => ({ id, ...v })) : [];
+  }
+  function closeModals() { document.querySelectorAll('.modal').forEach(m => m.classList.remove('active')); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
 
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-    import { getDatabase, ref, set, push, onValue, remove, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+  function filterDocs() {
+    const q = document.getElementById('docSearch').value.toLowerCase();
+    const box = document.getElementById('docSug');
+    box.innerHTML = '';
+    if (!q) return;
+    doctors.filter(d => d.name.toLowerCase().includes(q) || (d.specialty && d.specialty.toLowerCase().includes(q))).forEach(d => {
+      const div = document.createElement('div');
+      div.className = 'sug-item';
+      div.textContent = `د. ${d.name} — ژووری ${d.room} (${d.specialty || ''})`;
+      div.onclick = () => {
+        selectedDoc = d;
+        document.getElementById('docSearch').value = `د. ${d.name} — ژووری ${d.room}`;
+        box.innerHTML = '';
+      };
+      box.appendChild(div);
+    });
+  }
 
-    const firebaseConfig = {
-        databaseURL: "https://naxoshxana-73074-default-rtdb.firebaseio.com"
-    };
+  async function issueTicket() {
+    const name = document.getElementById('pName').value.trim();
+    const phone = document.getElementById('pPhone').value.trim();
+    const price = document.getElementById('pPrice').value;
+    if (!name || !selectedDoc) return alert("تکایە ناوی نەخۆش بنووسە و دکتۆر هەڵبژێرە");
 
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
+    const res = await fetch(`${DB_URL}/tickets.json`);
+    const existing = await res.json();
+    const queueCount = existing ? Object.values(existing).filter(t => t.doctorId === selectedDoc.id).length : 0;
+    const queueNumber = queueCount + 1;
 
-    let doctors = {};
-    let selectedDoctorId = null;
-    let allTickets = {};
-
-    // هێنانی دکتۆرەکان
-    onValue(ref(db, 'doctors'), (snapshot) => {
-        doctors = snapshot.val() || {};
-        renderDoctorsList();
-        updateNextNumberPreview();
+    await fetch(`${DB_URL}/tickets.json`, {
+      method: 'POST',
+      body: JSON.stringify({
+        patientName: name,
+        phone,
+        doctorId: selectedDoc.id,
+        doctorName: selectedDoc.name,
+        room: selectedDoc.room,
+        price,
+        queueNumber,
+        status: 'waiting',
+        time: Date.now()
+      })
     });
 
-    // هێنانی بلیتەکان بۆ دیاریکردنی ژمارەی داهاتوو
-    onValue(ref(db, 'tickets'), (snapshot) => {
-        allTickets = snapshot.val() || {};
-        updateNextNumberPreview();
-    });
+    const t = document.getElementById('toast');
+    t.textContent = `بلیت بڕا! ژمارەی نۆرە: ${queueNumber} بۆ د. ${selectedDoc.name}`;
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 3500);
 
-    window.addDoctor = async () => {
-        const name = document.getElementById('newDocName').value.trim();
-        const room = document.getElementById('newDocRoom').value.trim();
-        if (!name || !room) return alert("تکایە ناوی دکتۆر و ژمارەی ژوور بنووسە");
-
-        const newDocRef = push(ref(db, 'doctors'));
-        await set(newDocRef, { name, room, currentNumber: 0 });
-        document.getElementById('newDocName').value = '';
-        document.getElementById('newDocRoom').value = '';
-    };
-
-    window.deleteDoctor = async (id) => {
-        if (confirm("دڵنیایت لە سڕینەوەی ئەم دکتۆرە؟")) {
-            await remove(ref(db, `doctors/${id}`));
-        }
-    };
-
-    function renderDoctorsList() {
-        const list = document.getElementById('doctorsList');
-        list.innerHTML = '';
-        Object.entries(doctors).forEach(([id, doc]) => {
-            list.innerHTML += `
-                <div class="doc-item">
-                    <div>
-                        <strong style="color:#38bdf8;">${doc.name}</strong>
-                        <span style="color:#94a3b8; font-size:0.85rem; margin-right:8px;">(ژوور: ${doc.room})</span>
-                    </div>
-                    <button class="del-btn" onclick="deleteDoctor('${id}')">سڕینەوە</button>
-                </div>
-            `;
-        });
-    }
-
-    // گەڕان و پێشنیاری ناوی دکتۆر
-    const searchInput = document.getElementById('doctorSearch');
-    const suggestionsBox = document.getElementById('suggestionsBox');
-
-    function showSuggestions(filter = '') {
-        suggestionsBox.innerHTML = '';
-        const entries = Object.entries(doctors).filter(([id, doc]) =>
-            doc.name.toLowerCase().includes(filter.toLowerCase()) ||
-            doc.room.toLowerCase().includes(filter.toLowerCase())
-        );
-
-        if (entries.length === 0) {
-            suggestionsBox.style.display = 'none';
-            return;
-        }
-
-        entries.forEach(([id, doc]) => {
-            const div = document.createElement('div');
-            div.className = 'suggestion-item';
-            div.innerHTML = `<span>${doc.name}</span><span style="color:#38bdf8;">ژوور: ${doc.room}</span>`;
-            div.onclick = () => selectDoctor(id, doc);
-            suggestionsBox.appendChild(div);
-        });
-        suggestionsBox.style.display = 'block';
-    }
-
-    searchInput.addEventListener('focus', () => showSuggestions(searchInput.value));
-    searchInput.addEventListener('input', (e) => {
-        selectedDoctorId = null;
-        document.getElementById('roomNumber').value = '';
-        document.getElementById('nextTicketNum').value = '';
-        showSuggestions(e.target.value);
-    });
-
-    document.addEventListener('click', (e) => {
-        if (!e.target.closest('.form-group')) suggestionsBox.style.display = 'none';
-    });
-
-    function selectDoctor(id, doc) {
-        selectedDoctorId = id;
-        searchInput.value = doc.name;
-        document.getElementById('roomNumber').value = doc.room;
-        suggestionsBox.style.display = 'none';
-        updateNextNumberPreview();
-    }
-
-    function updateNextNumberPreview() {
-        if (!selectedDoctorId) return;
-        const docTickets = Object.values(allTickets).filter(t => t.doctorId === selectedDoctorId);
-        const maxNum = docTickets.reduce((max, t) => Math.max(max, Number(t.number) || 0), 0);
-        document.getElementById('nextTicketNum').value = maxNum + 1;
-    }
-
-    window.issueTicket = async () => {
-        const patientName = document.getElementById('patientName').value.trim();
-        if (!patientName) return alert("تکایە ناوی نەخۆش بنووسە");
-        if (!selectedDoctorId || !doctors[selectedDoctorId]) return alert("تکایە دکتۆرێک لە لیستەکە هەڵبژێرە");
-
-        const doc = doctors[selectedDoctorId];
-        const docTickets = Object.values(allTickets).filter(t => t.doctorId === selectedDoctorId);
-        const maxNum = docTickets.reduce((max, t) => Math.max(max, Number(t.number) || 0), 0);
-        const ticketNumber = maxNum + 1;
-
-        const newTicketRef = push(ref(db, 'tickets'));
-        await set(newTicketRef, {
-            patientName,
-            doctorId: selectedDoctorId,
-            doctorName: doc.name,
-            room: doc.room,
-            number: ticketNumber,
-            status: 'waiting',
-            createdAt: Date.now()
-        });
-
-        document.getElementById('issuedNum').innerText = `#${ticketNumber}`;
-        document.getElementById('issuedDetails').innerText = `نەخۆش: ${patientName} | ${doc.name} (ژووری ${doc.room})`;
-        document.getElementById('ticketPreview').style.display = 'block';
-        document.getElementById('patientName').value = '';
-        updateNextNumberPreview();
-    };
+    document.getElementById('pName').value = '';
+    document.getElementById('pPhone').value = '';
+    document.getElementById('pPrice').value = '';
+    document.getElementById('docSearch').value = '';
+    selectedDoc = null;
+  }
 </script>
 </body>
 </html>
